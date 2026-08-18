@@ -1,0 +1,1825 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Trading OS</title>
+<link href="style.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="app">
+<!-- ================= SIDEBAR ================= -->
+<aside class="sidebar">
+<div class="brand">
+<div class="brand-icon">◈</div>
+<div>
+<div class="brand-title">Trading OS</div>
+<div class="brand-subtitle">MULTI-REGIME ENGINE</div>
+</div>
+</div>
+<nav class="navigation">
+<button class="nav-item active" id="dashboardNav">
+<span>▦</span>
+                    Dashboard
+                </button>
+<button class="nav-item" id="strategySelectionNav">
+<span>◈</span>
+                    Strategy Selection
+                </button>
+<button class="nav-item" id="checklistNav">
+<span>✓</span>
+                    Checklist
+                </button>
+<button class="nav-item" id="journalNav">
+<span>▤</span>
+                    Journal
+                </button>
+<button class="nav-item" id="analyticsNav">
+<span>↗</span>
+                    Analytics
+                </button>
+</nav>
+<div class="sidebar-bottom">
+<div class="system-status">
+<span class="status-dot"></span>
+<div>
+<div class="status-title">SYSTEM ONLINE</div>
+<div class="status-subtitle">Local Mode</div>
+</div>
+</div>
+<div class="version">
+                    Trading OS v0.8.0 — TOP→BOTTOM DECISION ENGINE
+                </div>
+</div>
+</aside>
+<!-- ================= MAIN CONTENT ================= -->
+<main class="main">
+<!-- HEADER -->
+<header class="topbar">
+<div>
+<div class="page-title">Executive Dashboard</div>
+<div class="page-subtitle">
+                        Multi-Regime High Probability System
+                    </div>
+</div>
+<div class="topbar-right">
+<div class="market-status">
+<span class="status-dot"></span>
+                        MARKET OPEN
+                    </div>
+<div class="clock" id="clock">
+                        --:--:--
+                    </div>
+</div>
+</header>
+<section class="page-section" id="dashboardPage">
+<!-- ================= TRADE INPUTS ================= -->
+<section class="input-panel">
+<div class="input-group">
+<label>PAIR</label>
+<select id="pair">
+<option>EURUSD</option>
+<option>USDJPY</option>
+<option>US30</option>
+<option>XAUUSD</option>
+<option>USOUSD</option>
+<option>ETHUSD</option>
+</select>
+</div>
+<div class="input-group">
+<label>BIAS</label>
+<select id="bias">
+<option>Bullish</option>
+<option>Bearish</option>
+</select>
+</div>
+<div class="input-group strategy-confirm-dashboard">
+<label>CONFIRMED STRATEGY</label>
+<select id="confirmedStrategyDashboard">
+<option value="">Select strategy…</option>
+<option value="TREND">Trending</option>
+<option value="REVERSAL">Reversal</option>
+<option value="SIDEWAYS">Sideways</option>
+<option value="VOLATILITY">Volatile</option>
+</select>
+<small class="dashboard-strategy-suggestion" id="dashboardStrategySuggestion">System suggestion: —</small>
+</div>
+<div class="input-group">
+<label>CAPITAL</label>
+<div class="input-with-prefix">
+<span>$</span>
+<input id="capital" type="number" value="10000"/>
+</div>
+</div>
+<div class="input-group">
+<label>MAX RISK</label>
+<div class="input-with-suffix">
+<input id="maxRisk" max="10" min="0.01" step="0.01" type="number" value="0.50"/>
+<span>%</span>
+</div>
+</div>
+<div class="input-group">
+<label>STOP LOSS</label>
+<div class="input-with-suffix">
+<input id="stopLoss" type="number" value="20"/>
+<span>pips</span>
+</div>
+</div>
+<div class="input-group">
+<label>R:R</label>
+<select id="rr">
+<option value="1.5">1 : 1.5</option>
+<option selected="" value="2">1 : 2</option>
+<option value="2.5">1 : 2.5</option>
+<option value="3">1 : 3</option>
+</select>
+</div>
+</section>
+<!-- ================= SCORE CARDS ================= -->
+<section class="score-grid">
+<!-- OVERALL -->
+<div class="score-card overall-card">
+<div class="card-header">
+<span>OVERALL SCORE</span>
+<span class="card-icon">◉</span>
+</div>
+<div class="gauge-wrapper">
+<div class="gauge gauge-overall" id="overallGauge">
+<div class="gauge-inner">
+<div class="gauge-value" id="overallScore">
+                                        0
+                                    </div>
+<div class="gauge-label">
+                                        / 100
+                                    </div>
+</div>
+</div>
+</div>
+<div class="grade grade-aplus" id="grade">
+                            A+
+                        </div>
+</div>
+<!-- SETUP -->
+<div class="score-card">
+<div class="card-header">
+<span>SETUP QUALITY</span>
+<span class="card-icon">◈</span>
+</div>
+<div class="gauge-wrapper small-gauge">
+<div class="gauge gauge-setup" id="setupGauge">
+<div class="gauge-inner">
+<div class="gauge-value" id="setupScore">
+                                        0
+                                    </div>
+<div class="gauge-label">
+                                        / <span id="setupMax">60</span>
+</div>
+</div>
+</div>
+</div>
+<div class="score-description">
+                            Location &amp; Structure
+                        </div>
+</div>
+<!-- ENTRY -->
+<div class="score-card">
+<div class="card-header">
+<span>ENTRY QUALITY</span>
+<span class="card-icon">⌁</span>
+</div>
+<div class="gauge-wrapper small-gauge">
+<div class="gauge gauge-entry" id="entryGauge">
+<div class="gauge-inner">
+<div class="gauge-value" id="entryScore">
+                                        0
+                                    </div>
+<div class="gauge-label">
+                                        / <span id="entryMax">40</span>
+</div>
+</div>
+</div>
+</div>
+<div class="score-description">
+                            Timing &amp; Confirmation
+                        </div>
+</div>
+<!-- CONFIDENCE -->
+<div class="score-card">
+<div class="card-header">
+<span>CONFIDENCE</span>
+<span class="card-icon">◆</span>
+</div>
+<div class="confidence-number">
+<span id="confidence">0</span>
+<small>%</small>
+</div>
+<div class="confidence-bar">
+<div class="confidence-fill" id="confidenceBar"></div>
+</div>
+<div class="confidence-label" id="confidenceLabel">
+                            AWAITING STRATEGY
+                        </div>
+</div>
+</section>
+<!-- ================= DECISION + RISK ================= -->
+<section class="middle-grid">
+<!-- DECISION -->
+<div class="panel decision-panel">
+<div class="panel-header">
+<div>
+<div class="panel-title">
+                                    TRADE DECISION
+                                </div>
+<div class="panel-subtitle">
+                                    System evaluation
+                                </div>
+</div>
+<span class="live-indicator">
+                                LIVE
+                            </span>
+</div>
+<div class="decision-content">
+<div class="decision-badge wait" id="decision">
+<span class="decision-dot"></span>
+
+                                WAIT
+
+                            </div>
+<div class="decision-reason">
+<div class="reason-title">
+                                    Why?
+                                </div>
+<div id="decisionReason">
+
+                                    Confirm a strategy and pass its setup + entry gates before risking capital.
+
+                                </div>
+</div>
+</div>
+</div>
+<!-- COMPACT POSITION-SIZING OUTPUT -->
+<div class="trade-risk-summary">
+<div class="trade-risk-item trade-risk-strategy"><span>STRATEGY</span><strong id="riskStrategy">—</strong></div>
+<div class="trade-risk-item"><span>ACTUAL RISK</span><strong id="riskPercent">0.00%</strong></div>
+<div class="trade-risk-item"><span>RISK AMOUNT</span><strong id="riskAmount">$0.00</strong></div>
+<div class="trade-risk-item"><span>GRADE ALLOCATION</span><strong id="riskAllocation">0%</strong></div>
+<div class="trade-risk-item"><span>APPROX. LOT</span><strong id="lotSize">0.00</strong></div>
+</div>
+</section>
+<!-- ================= MARKET CONTEXT ================= -->
+<section class="panel">
+<div class="panel-header">
+<div>
+<div class="panel-title">
+                                MARKET CONTEXT
+                            </div>
+<div class="panel-subtitle">
+                                Current strategy environment
+                            </div>
+</div>
+</div>
+<div class="context-grid">
+<div class="context-item">
+<span>HTF LOCATION</span>
+<strong>WEEKLY DEMAND</strong>
+<em class="positive">
+                                STRONG
+                            </em>
+</div>
+<div class="context-item">
+<span>LIQUIDITY</span>
+<strong>PREVIOUS DAY LOW</strong>
+<em class="positive">
+                                SWEPT
+                            </em>
+</div>
+<div class="context-item">
+<span>STRUCTURE</span>
+<strong>BULLISH CHOCH</strong>
+<em class="positive">
+                                CONFIRMED
+                            </em>
+</div>
+<div class="context-item">
+<span>ORDER FLOW</span>
+<strong>CVD DIVERGENCE</strong>
+<em class="positive">
+                                BULLISH
+                            </em>
+</div>
+<div class="context-item">
+<span>VWAP</span>
+<strong>RECLAIM</strong>
+<em class="positive">
+                                CONFIRMED
+                            </em>
+</div>
+<div class="context-item">
+<span>SESSION</span>
+<strong>LONDON</strong>
+<em class="positive">
+                                ACTIVE
+                            </em>
+</div>
+</div>
+</section>
+<!-- ================= CONFLUENCE ================= -->
+<section class="panel confluence-panel">
+<div class="panel-header">
+<div>
+<div class="panel-title">
+                                INSTITUTIONAL CONFLUENCE
+                            </div>
+<div class="panel-subtitle">
+                                Weighted reversal factors
+                            </div>
+</div>
+<div class="total-weight">
+                            100 POINTS
+                        </div>
+</div>
+<div class="confluence-list">
+<div class="confluence-row">
+<div class="confluence-name">
+                                HTF LOCATION
+                            </div>
+<div class="progress-track">
+<div class="progress-fill" style="width:100%"></div>
+</div>
+<div class="confluence-score">
+                                20/20
+                            </div>
+</div>
+<div class="confluence-row">
+<div class="confluence-name">
+                                LIQUIDITY
+                            </div>
+<div class="progress-track">
+<div class="progress-fill" style="width:90%"></div>
+</div>
+<div class="confluence-score">
+                                18/20
+                            </div>
+</div>
+<div class="confluence-row">
+<div class="confluence-name">
+                                MARKET STRUCTURE
+                            </div>
+<div class="progress-track">
+<div class="progress-fill" style="width:85%"></div>
+</div>
+<div class="confluence-score">
+                                17/20
+                            </div>
+</div>
+<div class="confluence-row">
+<div class="confluence-name">
+                                ORDER FLOW / CVD
+                            </div>
+<div class="progress-track">
+<div class="progress-fill" style="width:100%"></div>
+</div>
+<div class="confluence-score">
+                                15/15
+                            </div>
+</div>
+<div class="confluence-row">
+<div class="confluence-name">
+                                VWAP
+                            </div>
+<div class="progress-track">
+<div class="progress-fill" style="width:80%"></div>
+</div>
+<div class="confluence-score">
+                                8/10
+                            </div>
+</div>
+<div class="confluence-row">
+<div class="confluence-name">
+                                EMA
+                            </div>
+<div class="progress-track">
+<div class="progress-fill" style="width:100%"></div>
+</div>
+<div class="confluence-score">
+                                5/5
+                            </div>
+</div>
+<div class="confluence-row">
+<div class="confluence-name">
+                                SESSION
+                            </div>
+<div class="progress-track">
+<div class="progress-fill" style="width:100%"></div>
+</div>
+<div class="confluence-score">
+                                5/5
+                            </div>
+</div>
+<div class="confluence-row">
+<div class="confluence-name">
+                                CANDLE
+                            </div>
+<div class="progress-track">
+<div class="progress-fill" style="width:66%"></div>
+</div>
+<div class="confluence-score">
+                                2/3
+                            </div>
+</div>
+</div>
+</section>
+</section> <!-- /dashboardPage -->
+<!-- =====================================================
+                     JOURNAL PAGE
+                     ===================================================== -->
+<section class="page-section" id="journalPage" style="display:none;">
+<div class="topbar">
+<div>
+<div class="page-title">Trade Journal</div>
+<div class="page-subtitle">Capture the trade, the execution and the psychology behind it</div>
+</div>
+<div class="topbar-right">
+<div class="journal-status" id="journalSaveStatus">LOCAL • SAVED IN BROWSER</div>
+</div>
+</div>
+<!-- ================= JOURNAL SNAPSHOT ================= -->
+<section class="journal-snapshot">
+<div class="journal-snapshot-card">
+<span>SETUP</span>
+<strong id="journalSetupScore">0/80</strong>
+</div>
+<div class="journal-snapshot-card">
+<span>ENTRY</span>
+<strong id="journalEntryScore">0/20</strong>
+</div>
+<div class="journal-snapshot-card">
+<span>OVERALL</span>
+<strong id="journalOverallScore">0/100</strong>
+</div>
+<div class="journal-snapshot-card">
+<span>GRADE</span>
+<strong id="journalGrade">F</strong>
+</div>
+<div class="journal-snapshot-card">
+<span>SYSTEM DECISION</span>
+<strong id="journalDecision">NO TRADE</strong>
+</div>
+<div class="journal-snapshot-card">
+<span>SUGGESTED RISK</span>
+<strong id="journalRisk">0.00%</strong>
+</div>
+</section>
+<form autocomplete="off" id="tradeJournalForm">
+<!-- ================= TRADE INFORMATION ================= -->
+<section class="panel journal-panel">
+<div class="panel-header">
+<div>
+<div class="panel-title">TRADE INFORMATION</div>
+<div class="panel-subtitle">Core execution data</div>
+</div>
+<span class="journal-section-icon">01</span>
+</div>
+<div class="journal-grid journal-grid-4">
+<div class="journal-field">
+<label for="journalDateTime">DATE / TIME</label>
+<input id="journalDateTime" required="" type="datetime-local"/>
+</div>
+<div class="journal-field">
+<label for="journalPair">PAIR</label>
+<select id="journalPair">
+<option>EURUSD</option>
+<option>USDJPY</option>
+<option>US30</option>
+<option>XAUUSD</option>
+<option>USOUSD</option>
+<option>ETHUSD</option>
+</select>
+</div>
+<div class="journal-field">
+<label for="journalDirection">DIRECTION</label>
+<select id="journalDirection">
+<option>Long</option>
+<option>Short</option>
+</select>
+</div>
+<div class="journal-field">
+<label for="journalSession">SESSION</label>
+<select id="journalSession">
+<option>Asian</option>
+<option>London</option>
+<option>London-NY Overlap</option>
+<option>NY</option>
+<option>Low Liquidity</option>
+</select>
+</div>
+<div class="journal-field">
+<label for="journalEntry">ENTRY PRICE</label>
+<input id="journalEntry" placeholder="e.g. 1.08520" step="any" type="number"/>
+</div>
+<div class="journal-field">
+<label for="journalStop">STOP LOSS</label>
+<input id="journalStop" placeholder="Price or distance" step="any" type="number"/>
+</div>
+<div class="journal-field">
+<label for="journalTakeProfit">TAKE PROFIT</label>
+<input id="journalTakeProfit" placeholder="Target price" step="any" type="number"/>
+</div>
+<div class="journal-field">
+<label for="journalExit">EXIT PRICE</label>
+<input id="journalExit" placeholder="Actual exit" step="any" type="number"/>
+</div>
+</div>
+<div class="journal-grid journal-grid-4 journal-derived-grid">
+<div class="journal-field derived-field">
+<label>LOT SIZE</label>
+<strong id="journalLotSize">0.00</strong>
+</div>
+<div class="journal-field derived-field">
+<label>RISK %</label>
+<strong id="journalRiskPercent">0.00%</strong>
+</div>
+<div class="journal-field derived-field">
+<label>RISK AMOUNT</label>
+<strong id="journalRiskAmount">$0.00</strong>
+</div>
+<div class="journal-field derived-field">
+<label>R:R</label>
+<strong id="journalRR">1 : 2</strong>
+</div>
+</div>
+</section>
+<!-- ================= PSYCHOLOGY ================= -->
+<section class="panel journal-panel">
+<div class="panel-header">
+<div>
+<div class="panel-title">TRADE PSYCHOLOGY</div>
+<div class="panel-subtitle">Record your emotional state at each stage</div>
+</div>
+<span class="journal-section-icon">02</span>
+</div>
+<div class="journal-grid journal-grid-4">
+<div class="journal-field">
+<label for="emotionEntry">EMOTION AT ENTRY</label>
+<select id="emotionEntry">
+<option>Calm</option><option>Confident</option><option>Focused</option><option>Excited</option>
+<option>FOMO</option><option>Anxious</option><option>Fearful</option><option>Revenge</option>
+<option>Hesitant</option><option>Overconfident</option><option>Other</option>
+</select>
+</div>
+<div class="journal-field">
+<label for="emotionLoser">HOLDING A LOSER</label>
+<select id="emotionLoser">
+<option>Not applicable</option><option>Calm</option><option>Patient</option><option>Nervous</option>
+<option>Anxious</option><option>Wanted to exit early</option><option>Moved SL</option>
+<option>Added to position</option><option>Hoping for reversal</option><option>Panicked</option><option>Other</option>
+</select>
+</div>
+<div class="journal-field">
+<label for="emotionWinner">HOLDING A WINNER</label>
+<select id="emotionWinner">
+<option>Not applicable</option><option>Calm</option><option>Confident</option><option>Impatient</option>
+<option>Fearful of giving back profit</option><option>Closed early</option><option>Moved TP</option>
+<option>Trailed correctly</option><option>Overconfident</option><option>Greedy</option><option>Other</option>
+</select>
+</div>
+<div class="journal-field">
+<label for="emotionExit">EMOTION AT EXIT</label>
+<select id="emotionExit">
+<option>Calm</option><option>Satisfied</option><option>Frustrated</option><option>Relieved</option>
+<option>Angry</option><option>Disappointed</option><option>Confident</option><option>Regretful</option>
+<option>Neutral</option><option>Other</option>
+</select>
+</div>
+</div>
+</section>
+<!-- ================= RESULT ================= -->
+<section class="panel journal-panel">
+<div class="panel-header">
+<div>
+<div class="panel-title">TRADE RESULT</div>
+<div class="panel-subtitle">Outcome and performance metrics</div>
+</div>
+<span class="journal-section-icon">03</span>
+</div>
+<div class="journal-grid journal-grid-4">
+<div class="journal-field">
+<label for="journalResult">RESULT</label>
+<select id="journalResult">
+<option>Win</option>
+<option>Loss</option>
+<option>Breakeven</option>
+</select>
+</div>
+<div class="journal-field">
+<label for="journalPnL">P&amp;L</label>
+<input id="journalPnL" placeholder="e.g. 150 or -75" step="any" type="number"/>
+</div>
+<div class="journal-field derived-field">
+<label>WIN SIZE</label>
+<strong id="journalWinSize">$0.00</strong>
+</div>
+<div class="journal-field derived-field">
+<label>LOSS SIZE</label>
+<strong id="journalLossSize">$0.00</strong>
+</div>
+</div>
+<div class="journal-performance-strip">
+<div>
+<span>JOURNAL TRADES</span>
+<strong id="journalTradeCount">0</strong>
+</div>
+<div>
+<span>WINS</span>
+<strong id="journalWinCount">0</strong>
+</div>
+<div>
+<span>LOSSES</span>
+<strong id="journalLossCount">0</strong>
+</div>
+<div>
+<span>BREAKEVEN</span>
+<strong id="journalBreakevenCount">0</strong>
+</div>
+<div class="journal-performance-highlight">
+<span>WIN RATE</span>
+<strong id="journalWinRate">0.0%</strong>
+</div>
+</div>
+</section>
+<!-- ================= PLAN ADHERENCE ================= -->
+<section class="panel journal-panel">
+<div class="panel-header">
+<div>
+<div class="panel-title">PLAN ADHERENCE</div>
+<div class="panel-subtitle">Measure execution discipline separately from P&amp;L</div>
+</div>
+<span class="journal-section-icon">04</span>
+</div>
+<div class="journal-grid journal-grid-2">
+<div class="journal-field">
+<label for="planAdherence">HOW WELL DID I FOLLOW THE PLAN? (1–5)</label>
+<select id="planAdherence">
+<option value="1">1 — Completely ignored the plan</option>
+<option value="2">2 — Major deviations</option>
+<option selected="" value="3">3 — Partially followed</option>
+<option value="4">4 — Mostly followed</option>
+<option value="5">5 — Followed the plan perfectly</option>
+</select>
+</div>
+<div class="journal-field">
+<label for="systemCompliant">WAS THIS A SYSTEM-COMPLIANT TRADE?</label>
+<select id="systemCompliant">
+<option>Yes</option>
+<option>No</option>
+<option>Partial</option>
+</select>
+</div>
+</div>
+</section>
+<!-- ================= REVIEW ================= -->
+<section class="panel journal-panel">
+<div class="panel-header">
+<div>
+<div class="panel-title">POST-TRADE REVIEW</div>
+<div class="panel-subtitle">Turn every trade into feedback</div>
+</div>
+<span class="journal-section-icon">05</span>
+</div>
+<div class="journal-grid journal-grid-2">
+<div class="journal-field">
+<label for="mentalBetter">WHAT COULD I HAVE DONE BETTER — MENTALLY?</label>
+<textarea id="mentalBetter" placeholder="Example: I became anxious after the first pullback and wanted to close early..." rows="5"></textarea>
+</div>
+<div class="journal-field">
+<label for="technicalBetter">WHAT COULD I HAVE DONE BETTER — TECHNICALLY?</label>
+<textarea id="technicalBetter" placeholder="Example: I entered before the VWAP reclaim was confirmed..." rows="5"></textarea>
+</div>
+<div class="journal-field journal-field-full">
+<label for="whatLearned">WHAT DID I LEARN?</label>
+<textarea id="whatLearned" placeholder="Capture the lesson you want future-you to remember." rows="5"></textarea>
+</div>
+</div>
+</section>
+<!-- ================= SYSTEM SNAPSHOT ================= -->
+<section class="panel journal-panel">
+<div class="panel-header">
+<div>
+<div class="panel-title">SYSTEM SNAPSHOT</div>
+<div class="panel-subtitle">Automatically captured from your live Checklist and position-sizing engine</div>
+</div>
+<span class="journal-section-icon">06</span>
+</div>
+<div class="journal-auto-grid" id="journalSystemSnapshot"></div>
+</section>
+<div class="journal-actions">
+<button class="journal-secondary-btn" id="journalRefreshBtn" type="button">↻ Refresh Current Setup</button>
+<button class="journal-secondary-btn" id="journalClearBtn" type="button">Clear Form</button>
+<button class="journal-primary-btn" type="submit">＋ Log Trade</button>
+</div>
+</form>
+<!-- ================= TRADE HISTORY ================= -->
+<section class="panel journal-panel">
+<div class="panel-header">
+<div>
+<div class="panel-title">TRADE HISTORY</div>
+<div class="panel-subtitle">Stored locally in this browser</div>
+</div>
+<button class="journal-danger-btn" id="journalClearHistoryBtn" type="button">Clear History</button>
+</div>
+<div class="journal-table-wrap">
+<table class="journal-table">
+<thead>
+<tr>
+<th>DATE</th>
+<th>PAIR</th>
+<th>DIR.</th>
+<th>RESULT</th>
+<th>GRADE</th>
+<th>SCORE</th>
+<th>RISK</th>
+<th>R:R</th>
+<th>P&amp;L</th>
+<th>PLAN</th>
+<th></th>
+</tr>
+</thead>
+<tbody id="journalHistoryBody"></tbody>
+</table>
+</div>
+</section>
+</section>
+<!-- =====================================================
+     STRATEGY SELECTION PAGE
+     ===================================================== -->
+<section class="page-section" id="strategySelectionPage" style="display:none;">
+<div class="page-header">
+<div>
+<div class="page-kicker">TOP → BOTTOM DECISION ENGINE</div>
+<div class="page-title">Strategy Selection</div>
+<div class="page-subtitle">Diagnose the market first. Then validate the selected strategy with the existing checklist.</div>
+</div>
+<div class="checklist-status"><span class="status-dot"></span> MARKET DIAGNOSIS</div>
+</div>
+<section class="panel selector-intro-panel">
+<div class="panel-header">
+<div>
+<div class="panel-title">🧠 MARKET STRATEGY SELECTOR</div>
+<div class="panel-subtitle">This page answers <strong>“What strategy should I be looking for?”</strong> — it does not score the four strategy checklists.</div>
+</div>
+<div class="selector-completeness" id="selectorCompleteness">0 / 14 COMPLETE</div>
+</div>
+<div class="selector-flow">
+<span>MARKET CONTEXT</span><b>→</b><span>REGIME FIT</span><b>→</b><span>STRATEGY</span><b>→</b><span>CHECKLIST</span><b>→</b><span>ENTRY</span><b>→</b><span>RISK</span>
+</div>
+</section>
+<section class="selector-section-grid">
+<div class="panel selector-diagnostics-panel">
+<div class="panel-header">
+<div><div class="panel-title">1. MARKET LOCATION</div><div class="panel-subtitle">Where is price relative to the higher-timeframe map?</div></div>
+<span class="selector-section-badge">HTF</span>
+</div>
+<div class="strategy-grid selector-grid">
+<label class="check-field"><span>HTF LOCATION</span><select id="selectorHTFLocation"><option value="">Select…</option><option>Strong trend continuation area</option><option>HTF demand</option><option>HTF supply</option><option>Previous Day High</option><option>Previous Day Low</option><option>Previous Week High</option><option>Previous Week Low</option><option>Equal Highs</option><option>Equal Lows</option><option>HTF breakout area</option><option>Inside HTF range</option><option>Middle of HTF range</option><option>Unknown</option></select></label>
+<label class="check-field"><span>HTF RANGE POSITION</span><select id="selectorHTFRangePosition"><option value="">Select…</option><option>At upper boundary</option><option>Near upper boundary</option><option>Middle</option><option>Near lower boundary</option><option>At lower boundary</option><option>Outside range / breakout</option></select></label>
+</div>
+</div>
+<div class="panel selector-diagnostics-panel">
+<div class="panel-header">
+<div><div class="panel-title">2. MARKET STRUCTURE</div><div class="panel-subtitle">Continuation, range or structural transition?</div></div>
+<span class="selector-section-badge">STRUCTURE</span>
+</div>
+<div class="strategy-grid selector-grid">
+<label class="check-field"><span>MARKET STRUCTURE</span><select id="selectorMarketStructure"><option value="">Select…</option><option>Strong HH/HL</option><option>Weak HH/HL</option><option>Strong LH/LL</option><option>Weak LH/LL</option><option>Range-bound</option><option>Compression</option><option>Transitional / mixed</option><option>Unclear</option></select></label>
+<label class="check-field"><span>STRUCTURAL EVENT</span><select id="selectorStructuralEvent"><option value="">Select…</option><option>Clean continuation BOS</option><option>Failed BOS</option><option>CHOCH</option><option>Multiple CHOCH</option><option>No structural event</option><option>Structure unclear</option></select></label>
+<label class="check-field"><span>TREND STRENGTH</span><select id="selectorTrendStrength"><option value="">Select…</option><option>Very strong</option><option>Strong</option><option>Moderate</option><option>Weak</option><option>No trend</option><option>Transitional</option></select></label>
+</div>
+</div>
+<div class="panel selector-diagnostics-panel">
+<div class="panel-header">
+<div><div class="panel-title">3. EQUILIBRIUM</div><div class="panel-subtitle">VWAP acceptance, rejection and equilibrium behaviour.</div></div>
+<span class="selector-section-badge">VWAP</span>
+</div>
+<div class="strategy-grid selector-grid">
+<label class="check-field"><span>VWAP POSITION</span><select id="selectorVWAPPosition"><option value="">Select…</option><option>Strongly above</option><option>Above</option><option>Around VWAP</option><option>Below</option><option>Strongly below</option><option>Repeatedly crossing</option></select></label>
+<label class="check-field"><span>VWAP BEHAVIOUR</span><select id="selectorVWAPBehaviour"><option value="">Select…</option><option>Holding above</option><option>Holding below</option><option>Clean reclaim</option><option>Clean loss</option><option>Rejection</option><option>Repeated reclaim/loss</option><option>No clear behaviour</option></select></label>
+</div>
+</div>
+<div class="panel selector-diagnostics-panel">
+<div class="panel-header">
+<div><div class="panel-title">4. PARTICIPATION</div><div class="panel-subtitle">CVD confirms, diverges or remains neutral?</div></div>
+<span class="selector-section-badge">CVD</span>
+</div>
+<div class="strategy-grid selector-grid">
+<label class="check-field"><span>CVD STATE</span><select id="selectorCVDState"><option value="">Select…</option><option>Strong bullish</option><option>Bullish</option><option>Neutral</option><option>Bearish</option><option>Strong bearish</option><option>Diverging</option><option>Extreme expansion</option></select></label>
+<label class="check-field"><span>PRICE / CVD RELATIONSHIP</span><select id="selectorPriceCVD"><option value="">Select…</option><option>Bullish confirmation</option><option>Bearish confirmation</option><option>Bearish divergence</option><option>Bullish divergence</option><option>Neutral</option><option>Expansion confirmation</option><option>CVD leading price</option></select></label>
+</div>
+</div>
+<div class="panel selector-diagnostics-panel">
+<div class="panel-header">
+<div><div class="panel-title">5. VOLATILITY</div><div class="panel-subtitle">Compression, expansion or exhaustion?</div></div>
+<span class="selector-section-badge">ATR</span>
+</div>
+<div class="strategy-grid selector-grid">
+<label class="check-field"><span>ATR STATE</span><select id="selectorATRState"><option value="">Select…</option><option>Extreme compression</option><option>Low</option><option>Normal</option><option>Expanding</option><option>High expansion</option><option>Extreme / exhaustion</option></select></label>
+<label class="check-field"><span>VOLATILITY BEHAVIOUR</span><select id="selectorVolatilityBehaviour"><option value="">Select…</option><option>Contracting</option><option>Stable</option><option>Gradually expanding</option><option>Rapid expansion</option><option>Spike</option><option>Expansion after compression</option><option>Expansion after liquidity sweep</option><option>Exhaustion</option></select></label>
+</div>
+</div>
+<div class="panel selector-diagnostics-panel">
+<div class="panel-header">
+<div><div class="panel-title">6. LIQUIDITY &amp; TRANSITION</div><div class="panel-subtitle">The strongest differentiator between continuation, reversal and volatility.</div></div>
+<span class="selector-section-badge">LIQUIDITY</span>
+</div>
+<div class="strategy-grid selector-grid">
+<label class="check-field"><span>LIQUIDITY EVENT</span><select id="selectorLiquidityEvent"><option value="">Select…</option><option>None</option><option>Approaching liquidity</option><option>Liquidity swept</option><option>Sweep + rejection</option><option>Sweep + displacement</option><option>Sweep + CHOCH</option><option>Multiple liquidity sweeps</option></select></label>
+<label class="check-field"><span>DISPLACEMENT</span><select id="selectorDisplacement"><option value="">Select…</option><option>None</option><option>Weak</option><option>Moderate</option><option>Strong</option><option>Extreme</option></select></label>
+<label class="check-field"><span>CHOCH</span><select id="selectorCHOCH"><option value="">Select…</option><option>None</option><option>Developing</option><option>Confirmed</option><option>Strong confirmed</option><option>Failed CHOCH</option></select></label>
+</div>
+</div>
+</section>
+<section class="panel selector-results-panel">
+<div class="panel-header">
+<div><div class="panel-title">REGIME ENGINE</div><div class="panel-subtitle">Individual evidence + confluence bonuses + conflict rules + contextual overrides.</div></div>
+<div class="selector-state-pill" id="selectorStatePill">INCOMPLETE</div>
+</div>
+<div class="strategy-regime-grid selector-regime-grid">
+<div class="regime-card trend" id="selectorCardTREND"><span>🟢 TRENDING</span><strong id="selectorScoreTREND">0</strong><small id="selectorBandTREND">WAITING</small><em id="selectorRankTREND">#—</em><div class="selector-mini-bar"><i id="selectorBarTREND"></i></div></div>
+<div class="regime-card reversal" id="selectorCardREVERSAL"><span>🟠 REVERSAL</span><strong id="selectorScoreREVERSAL">0</strong><small id="selectorBandREVERSAL">WAITING</small><em id="selectorRankREVERSAL">#—</em><div class="selector-mini-bar"><i id="selectorBarREVERSAL"></i></div></div>
+<div class="regime-card sideways" id="selectorCardSIDEWAYS"><span>🔵 SIDEWAYS</span><strong id="selectorScoreSIDEWAYS">0</strong><small id="selectorBandSIDEWAYS">WAITING</small><em id="selectorRankSIDEWAYS">#—</em><div class="selector-mini-bar"><i id="selectorBarSIDEWAYS"></i></div></div>
+<div class="regime-card volatility" id="selectorCardVOLATILITY"><span>🟣 VOLATILE</span><strong id="selectorScoreVOLATILITY">0</strong><small id="selectorBandVOLATILITY">WAITING</small><em id="selectorRankVOLATILITY">#—</em><div class="selector-mini-bar"><i id="selectorBarVOLATILITY"></i></div></div>
+</div>
+</section>
+<section class="selector-recommendation-grid">
+<div class="panel selector-recommendation-panel">
+<div class="panel-header"><div><div class="panel-title">🎯 SYSTEM RECOMMENDATION</div><div class="panel-subtitle">The market diagnosis — not a trade signal.</div></div><span class="live-indicator">LIVE</span></div>
+<div class="selector-recommendation-main">
+<div><span class="regime-kicker">RECOMMENDED STRATEGY</span><strong id="selectorRecommendedStrategy">—</strong><small id="selectorRecommendedScore">Complete all 14 inputs.</small></div>
+<div class="selector-confidence-box"><span>REGIME CONFIDENCE</span><strong id="selectorRecommendedConfidence">—</strong></div>
+</div>
+<div class="selector-reason-list" id="selectorRecommendationReason">The selector will explain the strongest evidence here.</div>
+</div>
+<div class="panel">
+<div class="panel-header"><div><div class="panel-title">STRATEGY FIT</div><div class="panel-subtitle">What differentiates each strategy?</div></div></div>
+<div class="strategy-fit-list">
+<div><b>Trending</b><span>Directional structure, clean BOS, VWAP acceptance and CVD confirmation.</span></div>
+<div><b>Reversal</b><span>HTF liquidity event, displacement, CHOCH and order-flow divergence.</span></div>
+<div><b>Sideways</b><span>Range equilibrium, flat trend, VWAP crossing and compressed ATR.</span></div>
+<div><b>Volatile</b><span>Compression → expansion, ATR/CVD expansion and displacement.</span></div>
+</div>
+</div>
+</section>
+<section class="selector-confirmation-grid">
+<div class="panel selector-confirm-panel">
+<div class="panel-header"><div><div class="panel-title">👤 CONFIRMED STRATEGY</div><div class="panel-subtitle">Confirm the strategy you will actually use. Manual overrides are recorded for later analysis.</div></div></div>
+<div class="selector-confirm-row">
+<div class="selector-suggestion"><span>🤖 SYSTEM SUGGESTION</span><strong id="selectorSuggestedStrategy">—</strong><small id="selectorSuggestedDetail">—</small></div>
+<label class="check-field selector-confirm-field"><span>CONFIRMED STRATEGY</span><select id="selectorConfirmedStrategy"><option value="">Select strategy…</option><option value="TREND">Trending</option><option value="REVERSAL">Reversal</option><option value="SIDEWAYS">Sideways</option><option value="VOLATILITY">Volatile</option></select></label>
+</div>
+<div class="selector-override hidden" id="selectorOverrideNotice">⚠ MANUAL STRATEGY OVERRIDE ACTIVE</div>
+<button class="primary-btn selector-open-checklist" id="selectorOpenChecklist" type="button">→ OPEN SELECTED STRATEGY CHECKLIST</button>
+</div>
+<div class="panel selector-handoff-panel">
+<div class="panel-header"><div><div class="panel-title">CHECKLIST HANDOFF</div><div class="panel-subtitle">Once confirmed, the existing checklist becomes the setup + entry validator.</div></div></div>
+<div class="handoff-grid">
+<div><span>SELECTED</span><strong id="handoffStrategy">—</strong></div>
+<div><span>SETUP</span><strong id="handoffSetup">—</strong><small>/60</small></div>
+<div><span>ENTRY</span><strong id="handoffEntry">—</strong><small>/40</small></div>
+<div><span>OVERALL</span><strong id="handoffOverall">—</strong><small>/100</small></div>
+<div><span>GRADE</span><strong id="handoffGrade">—</strong></div>
+<div><span>DECISION</span><strong id="handoffDecision">—</strong></div>
+</div>
+</div>
+</section>
+<section class="panel selector-history-panel">
+<div class="panel-header"><div><div class="panel-title">📈 HISTORICAL PROBABILITY CALIBRATION</div><div class="panel-subtitle">Journal evidence is descriptive until the sample is large enough. Historical probability never overrides Strategy Fit in v1.</div></div><span class="selector-section-badge">LEARNING LAYER</span></div>
+<div class="historical-calibration" id="selectorHistoricalCalibration"><div class="analytics-empty">Confirm a strategy and log closed trades to begin calibration.</div></div>
+</section>
+<section class="panel strategy-next-layer-panel">
+<div class="panel-header"><div><div class="panel-title">THE DECISION STACK</div><div class="panel-subtitle">Each layer answers a different question — never confuse regime fit with entry probability.</div></div></div>
+<div class="decision-stack">
+<div class="decision-stack-step active"><span>01</span><b>Strategy Fit</b><small>What market regime are we in?</small></div>
+<div class="decision-stack-arrow">→</div>
+<div class="decision-stack-step"><span>02</span><b>Setup Quality</b><small>Is this a valid setup?</small></div>
+<div class="decision-stack-arrow">→</div>
+<div class="decision-stack-step"><span>03</span><b>Entry Quality</b><small>Should I enter now?</small></div>
+<div class="decision-stack-arrow">→</div>
+<div class="decision-stack-step"><span>04</span><b>Position Size</b><small>How much should I risk?</small></div>
+</div>
+<div class="selector-wait-note">⚠ Strategy Selection can recommend a strategy, but it can never by itself authorise a trade.</div>
+</section>
+</section>
+<!-- =====================================================
+     CHECKLIST PAGE
+     ===================================================== -->
+<section class="page-section" id="checklistPage" style="display:none;">
+<!-- PAGE HEADER -->
+<div class="topbar">
+<div>
+<div class="page-title">
+                                Reversal Checklist
+                            </div>
+<div class="page-subtitle">
+                                Institutional confluence evaluation
+                            </div>
+</div>
+<div class="checklist-toolbar">
+<div class="strategy-mode-control">
+<label>STRATEGY MODE</label>
+<select id="checkStrategyMode">
+<option value="REVERSAL">
+                                        Reversal
+                                    </option>
+<option value="SIDEWAYS">
+                                        Sideways / Range
+                                    </option>
+<option value="TREND">
+                                        Trend Following
+                                    </option>
+<option value="VOLATILITY">
+                                        Volatility
+                                    </option>
+</select>
+</div>
+<div class="checklist-status">
+<span class="status-dot"></span>
+
+                                LIVE SCORING
+
+                            </div>
+</div>
+</div>
+<div class="trend-module" id="trendModule" style="display:none;">
+<div class="panel trend-intro">
+<div class="panel-header">
+<div>
+<div class="panel-title">TREND-FOLLOWING ENGINE</div>
+<div class="panel-subtitle">
+                    Trade continuation only when regime, pullback quality, confirmation and risk align
+                </div>
+</div>
+<div class="filter-status pending" id="trendStateBadge">TREND CHECK</div>
+</div>
+</div>
+<div class="panel">
+<div class="panel-header">
+<div>
+<div class="panel-title">1. MARKET REGIME &amp; TREND QUALITY</div>
+<div class="panel-subtitle">First prove that the market is trending before looking for an entry</div>
+</div>
+<div class="section-score"><span id="trendRegimeScore">0</span><small>/20</small><div class="strategy-score-track"><i id="trendRegimeBar"></i></div></div>
+</div>
+<div class="strategy-grid">
+<label class="check-field"><span>TRADE DIRECTION</span><select id="trendDirection"><option value="LONG">LONG</option><option value="SHORT">SHORT</option></select></label>
+<label class="check-field"><span>MARKET REGIME</span><select id="trendMarketRegime"><option>Strong Trend</option><option>Established Trend</option><option>Developing Trend</option><option>Choppy</option><option>Sideways</option></select></label>
+<label class="check-field"><span>50 EMA STRUCTURE</span><select id="trendEMA50"><option>Strong Slope</option><option>Clear Slope</option><option>Flat / Developing</option><option>Opposing</option></select></label>
+<label class="check-field"><span>3 / 5 / 8 EMA STACK</span><select id="trendEMAStack"><option>Perfect Alignment</option><option>Strong Alignment</option><option>Partial Alignment</option><option>Mixed</option><option>Opposing</option></select></label>
+<label class="check-field"><span>ADX / TREND STRENGTH</span><select id="trendADX"><option>Very Strong</option><option>Strong</option><option>Moderate</option><option>Weak</option><option>Absent</option></select></label>
+<label class="check-field"><span>VWAP REGIME</span><select id="trendVWAPRegime"><option>Strongly Directional</option><option>Directional</option><option>Flat / Neutral</option><option>Opposing</option></select></label>
+<label class="check-field"><span>TREND MATURITY</span><select id="trendMaturity"><option>Healthy / Early</option><option>Established</option><option>Late</option><option>Exhausted</option></select></label>
+</div>
+</div>
+<div class="panel">
+<div class="panel-header">
+<div>
+<div class="panel-title">2. HTF ALIGNMENT &amp; MARKET LOCATION</div>
+<div class="panel-subtitle">Avoid chasing; the continuation must make sense in higher-timeframe context</div>
+</div>
+<div class="section-score"><span id="trendHTFScore">0</span><small>/20</small><div class="strategy-score-track"><i id="trendHTFBar"></i></div></div>
+</div>
+<div class="strategy-grid">
+<label class="check-field"><span>HTF TREND</span><select id="trendHTF"><option>Strongly Aligned</option><option>Aligned</option><option>Neutral</option><option>Opposing</option></select></label>
+<label class="check-field"><span>HTF LIQUIDITY / ZONE</span><select id="trendHTFLocation"><option>Clean Continuation Zone</option><option>Favourable Zone</option><option>Neutral</option><option>Major Resistance / Supply</option><option>Major Support / Demand</option></select></label>
+<label class="check-field"><span>LIQUIDITY CONTEXT</span><select id="trendLiquidityContext"><option>Liquidity Taken + Clear Path</option><option>Liquidity Taken</option><option>Internal Liquidity Only</option><option>Unclear</option><option>Against Direction</option></select></label>
+<label class="check-field"><span>PREVIOUS IMPULSE</span><select id="trendImpulse"><option>Strong Displacement</option><option>Healthy Impulse</option><option>Moderate</option><option>Weak / Choppy</option></select></label>
+<label class="check-field"><span>MARKET STRUCTURE</span><select id="trendStructure"><option>Clean HH/HL or LL/LH</option><option>Confirmed BOS Continuation</option><option>Developing Structure</option><option>Mixed</option><option>Broken</option></select></label>
+</div>
+</div>
+<div class="panel">
+<div class="panel-header">
+<div>
+<div class="panel-title">3. PULLBACK / ENTRY LOCATION</div>
+<div class="panel-subtitle">The edge comes from entering the trend after a controlled retracement, not after expansion</div>
+</div>
+<div class="section-score"><span id="trendPullbackScore">0</span><small>/20</small><div class="strategy-score-track"><i id="trendPullbackBar"></i></div></div>
+</div>
+<div class="strategy-grid">
+<label class="check-field"><span>PULLBACK QUALITY</span><select id="trendPullback"><option>Clean Controlled Pullback</option><option>Normal Pullback</option><option>Deep but Healthy</option><option>Messy / Choppy</option><option>Impulse Extension</option></select></label>
+<label class="check-field"><span>8 EMA RETEST</span><select id="trendEMA8Retest"><option>Clean Retest + Hold</option><option>Retest + Rejection</option><option>Near EMA</option><option>No Retest</option><option>EMA Lost</option></select></label>
+<label class="check-field"><span>ORDER BLOCK / DEMAND-SUPPLY</span><select id="trendOrderBlock"><option>Fresh + Aligned</option><option>Valid + Aligned</option><option>Used Once</option><option>Weak</option><option>None</option></select></label>
+<label class="check-field"><span>FIB / VALUE LOCATION</span><select id="trendValueLocation"><option>Optimal Pullback Zone</option><option>Favourable</option><option>Neutral</option><option>Extended</option><option>Overextended</option></select></label>
+<label class="check-field"><span>DISTANCE FROM IMPULSE HIGH/LOW</span><select id="trendExtension"><option>Healthy</option><option>Moderate</option><option>Extended</option><option>Extreme</option></select></label>
+</div>
+</div>
+<div class="panel">
+<div class="panel-header">
+<div>
+<div class="panel-title">4. ENTRY CONFIRMATION &amp; ORDER FLOW</div>
+<div class="panel-subtitle">Trigger must confirm continuation; CVD is primary order-flow confirmation, MFI secondary</div>
+</div>
+<div class="section-score"><span id="trendEntryScore">0</span><small>/25</small><div class="strategy-score-track"><i id="trendEntryBar"></i></div></div>
+</div>
+<div class="strategy-grid">
+<label class="check-field"><span>8 EMA TRIGGER</span><select id="trendEMA8Trigger"><option>Break + Close + Hold</option><option>Break + Close</option><option>Reclaim / Rejection</option><option>Weak Break</option><option>Opposing</option></select></label>
+<label class="check-field"><span>ENGULFING / DISPLACEMENT</span><select id="trendCandle"><option>Engulfing + Displacement</option><option>Strong Displacement Candle</option><option>Engulfing</option><option>Rejection Candle</option><option>Weak / None</option></select></label>
+<label class="check-field"><span>MICRO BOS</span><select id="trendMicroBOS"><option>Clean BOS</option><option>Strong Micro Shift</option><option>Micro Shift</option><option>None</option><option>Opposing</option></select></label>
+<label class="check-field"><span>CVD</span><select id="trendCVD"><option>Strong Trend Confirmation</option><option>Trend Confirmation</option><option>Neutral</option><option>Divergence Against</option><option>Strong Delta Against</option></select></label>
+<label class="check-field"><span>MFI</span><select id="trendMFI"><option>Strong Momentum Confirmation</option><option>Momentum Confirmation</option><option>Neutral</option><option>Divergence</option><option>Opposing</option></select></label>
+<label class="check-field"><span>VOLUME</span><select id="trendVolume"><option>Expansion on Trigger</option><option>Healthy</option><option>Normal</option><option>Weak</option><option>Climactic</option></select></label>
+<label class="check-field"><span>SESSION</span><select id="trendSession"><option>London/NY Overlap</option><option>London</option><option>New York</option><option>Asia</option><option>Low Liquidity</option></select></label>
+<label class="check-field"><span>MACRO ALIGNMENT</span><select id="trendMacro"><option>Strongly Aligned</option><option>Aligned</option><option>Neutral</option><option>Conflict</option></select></label>
+</div>
+</div>
+<div class="panel">
+<div class="panel-header">
+<div>
+<div class="panel-title">5. RISK, TARGET &amp; EXECUTION QUALITY</div>
+<div class="panel-subtitle">A high-quality trend setup is still rejected when the trade is too late, too crowded or poorly asymmetric</div>
+</div>
+<div class="section-score"><span id="trendRiskScore">0</span><small>/15</small><div class="strategy-score-track"><i id="trendRiskBar"></i></div></div>
+</div>
+<div class="strategy-grid">
+<label class="check-field"><span>STOP LOCATION</span><select id="trendStopPlacement"><option>Excellent — Structural</option><option>Good — Structural</option><option>Acceptable</option><option>Tight / Vulnerable</option><option>Poor</option></select></label>
+<label class="check-field"><span>R:R QUALITY</span><select id="trendRRQuality"><option>≥3.0</option><option>2.5–2.99</option><option>2.0–2.49</option><option>1.5–1.99</option><option>&lt;1.5</option></select></label>
+<label class="check-field"><span>TARGET SPACE</span><select id="trendTargetSpace"><option>Excellent</option><option>Good</option><option>Moderate</option><option>Limited</option><option>Poor</option></select></label>
+<label class="check-field"><span>ATR / VOLATILITY</span><select id="trendATR"><option>Healthy</option><option>Normal</option><option>High</option><option>Extreme</option></select></label>
+<label class="check-field"><span>NEWS RISK</span><select id="trendNews"><option>None</option><option>Low</option><option>Moderate</option><option>High</option></select></label>
+<label class="check-field"><span>ENTRY EXTENSION</span><select id="trendEntryExtension"><option>Not Extended</option><option>Moderate</option><option>Late</option><option>Chasing</option></select></label>
+</div>
+</div>
+<div class="panel trend-live-panel">
+<div class="panel-header">
+<div>
+<div class="panel-title">LIVE TREND DECISION</div>
+<div class="panel-subtitle">Mandatory filters override score; confidence is a model score, not a statistically calibrated win probability</div>
+</div>
+<div class="decision-badge no-trade" id="trendDecision">NO TRADE</div>
+</div>
+<div class="sideways-summary-grid">
+<div class="eval-card"><span>REGIME</span><strong id="trendLiveRegime">0</strong><small>/20</small></div>
+<div class="eval-card"><span>HTF</span><strong id="trendLiveHTF">0</strong><small>/20</small></div>
+<div class="eval-card"><span>PULLBACK</span><strong id="trendLivePullback">0</strong><small>/20</small></div>
+<div class="eval-card"><span>ENTRY</span><strong id="trendLiveEntry">0</strong><small>/25</small></div>
+<div class="eval-card"><span>RISK</span><strong id="trendLiveRisk">0</strong><small>/15</small></div>
+<div class="eval-card"><span>OVERALL</span><strong id="trendLiveOverall">0</strong><small>/100</small></div>
+<div class="eval-card"><span>GRADE</span><strong id="trendLiveGrade">F</strong></div>
+<div class="eval-card"><span>CONFIDENCE</span><strong id="trendLiveProbability">0%</strong></div>
+</div>
+<div class="failure-list" id="trendReason">Complete the Trend Following checklist.</div>
+</div><div class="panel checklist-position-sizing trend-live-panel-sizing" data-strategy="TREND"><div class="panel-header"><div><div class="panel-title">💰 STRATEGY POSITION SIZING</div><div class="panel-subtitle">Live position sizing for the Trending checklist using the same risk engine as Dashboard.</div></div><div class="decision-badge selective" id="trendSizingStatus">POSITION SIZE</div></div><div class="trade-risk-summary checklist-risk-summary"><div class="trade-risk-item trade-risk-strategy"><span>STRATEGY</span><strong id="trendSizingStrategy">—</strong></div><div class="trade-risk-item"><span>ACTUAL RISK</span><strong id="trendSizingRisk">0.00%</strong></div><div class="trade-risk-item"><span>RISK AMOUNT</span><strong id="trendSizingAmount">$0.00</strong></div><div class="trade-risk-item"><span>GRADE ALLOCATION</span><strong id="trendSizingAllocation">0%</strong></div><div class="trade-risk-item"><span>ACTUAL LOT SIZE</span><strong id="trendSizingLot">0.00</strong></div></div></div>
+</div>
+<div class="volatility-module" id="volatilityModule" style="display:none;">
+<div class="panel volatility-intro">
+<div class="panel-header">
+<div>
+<div class="panel-title">⚡ VOLATILITY ENGINE</div>
+<div class="panel-subtitle">Two-layer engine: first validate volatility expansion, then validate the tradeable setup</div>
+</div>
+<div class="filter-status pending" id="volatilityStateBadge">VOLATILITY CHECK</div>
+</div>
+</div>
+<div class="panel">
+<div class="panel-header">
+<div>
+<div class="panel-title">1. VOLATILITY REGIME DETECTION</div>
+<div class="panel-subtitle">Layer 1 — prove the market is expanding before trading the movement</div>
+</div>
+<div class="section-score"><span id="volRegimeScore">0</span><small>/20</small><div class="strategy-score-track"><i id="volRegimeBar"></i></div></div>
+</div>
+<div class="strategy-grid">
+<label class="check-field"><span>VOLATILITY STATE</span><select id="volState"><option>High Volatility</option><option>Expanding</option><option>Normal</option><option>Extreme</option></select></label>
+<label class="check-field"><span>VOLATILITY PHASE <b class="required-marker">MANDATORY • 0–5 PTS</b></span><select id="volatilityPhase"><option>1. Compression</option><option>2. Expansion</option><option>3. Confirmation</option><option>4. Retest</option><option>5. Continuation</option><option>6. Exhaustion</option></select></label>
+<label class="check-field"><span>ATR PERCENTILE</span><select id="volATRPercentile"><option>&gt;85th Percentile</option><option>70–85th Percentile</option><option>50–70th Percentile</option><option>&lt;50th Percentile</option></select></label>
+<label class="check-field"><span>ATR EXPANSION</span><select id="volATRExpansion"><option>Strong Expansion</option><option>Clear Expansion</option><option>Increasing</option><option>Flat / Contracting</option></select></label>
+<label class="check-field"><span>CANDLE RANGE</span><select id="volCandleRange"><option>Strong Expansion</option><option>Clear Expansion</option><option>Mild Expansion</option><option>No Expansion</option></select></label>
+<label class="check-field"><span>VOLUME EXPANSION</span><select id="volVolumeExpansion"><option>Significant Expansion</option><option>Above Average</option><option>Average</option><option>Below Average</option></select></label>
+</div>
+</div>
+<div class="panel">
+<div class="panel-header">
+<div>
+<div class="panel-title">2. HTF STRUCTURE &amp; LIQUIDITY</div>
+<div class="panel-subtitle">Layer 2 starts with location — volatility must have a logical target and structural context</div>
+</div>
+<div class="section-score"><span id="volHTFScore">0</span><small>/20</small><div class="strategy-score-track"><i id="volHTFBar"></i></div></div>
+</div>
+<div class="strategy-grid">
+<label class="check-field"><span>HTF DIRECTION</span><select id="volHTFDirection"><option>Strongly Aligned</option><option>Aligned</option><option>Neutral</option><option>Opposing</option></select></label>
+<label class="check-field"><span>LIQUIDITY LOCATION</span><select id="volLiquidityLocation"><option>Major HTF Liquidity Target</option><option>Clear Liquidity Pool</option><option>Nearby Liquidity</option><option>No Meaningful Liquidity</option></select></label>
+<label class="check-field"><span>LIQUIDITY EVENT</span><select id="volLiquidityEvent"><option>Major Sweep + Rejection</option><option>Clear Sweep</option><option>Minor Sweep</option><option>None</option></select></label>
+<label class="check-field"><span>MARKET STRUCTURE</span><select id="volStructure"><option>BOS + Displacement</option><option>Confirmed BOS</option><option>Developing Shift</option><option>Mixed</option><option>Broken / Unclear</option></select></label>
+</div>
+</div>
+<div class="panel">
+<div class="panel-header">
+<div>
+<div class="panel-title">3. EXPANSION &amp; DISPLACEMENT</div>
+<div class="panel-subtitle">Separate genuine acceptance from a random volatility spike or stop-run</div>
+</div>
+<div class="section-score"><span id="volExpansionScore">0</span><small>/20</small><div class="strategy-score-track"><i id="volExpansionBar"></i></div></div>
+</div>
+<div class="strategy-grid">
+<label class="check-field"><span>BREAKOUT QUALITY</span><select id="volBreakoutQuality"><option>Strong Close + Displacement</option><option>Strong Close</option><option>Weak Close</option><option>Wick Only</option><option>No Break</option></select></label>
+<label class="check-field"><span>DISPLACEMENT</span><select id="volDisplacement"><option>Exceptional</option><option>Strong</option><option>Clear</option><option>Weak</option><option>None</option></select></label>
+<label class="check-field"><span>EMA STRUCTURE</span><select id="volEMAStack"><option>3/5/8 + 50 Fully Aligned</option><option>3/5/8 Aligned + 50 Support</option><option>Partial Alignment</option><option>Mixed</option><option>Opposing</option></select></label>
+<label class="check-field"><span>VWAP ACCEPTANCE</span><select id="volVWAPAcceptance"><option>Strong Acceptance</option><option>Acceptance</option><option>Neutral</option><option>Rejection / Opposing</option></select></label>
+<label class="check-field"><span>RETEST QUALITY</span><select id="volRetest"><option>Clean Retest + Hold</option><option>Retest + Rejection</option><option>Shallow Retest</option><option>Deep / Unclear</option><option>No Retest / Chasing</option></select></label>
+</div>
+</div>
+<div class="panel">
+<div class="panel-header">
+<div>
+<div class="panel-title">4. ORDER FLOW &amp; ENTRY CONFIRMATION</div>
+<div class="panel-subtitle">CVD is primary; volume, candle and micro-structure must confirm the expansion</div>
+</div>
+<div class="section-score"><span id="volEntryScore">0</span><small>/25</small><div class="strategy-score-track"><i id="volEntryBar"></i></div></div>
+</div>
+<div class="strategy-grid">
+<label class="check-field"><span>SETUP TYPE</span><select id="volSetupType"><option>Expansion Breakout</option><option>Liquidity Sweep Reversal</option><option>Expansion Continuation</option><option>Unclear / Mixed</option></select></label>
+<label class="check-field"><span>CVD</span><select id="volCVD"><option>Strong Directional Confirmation</option><option>Directional Confirmation</option><option>Neutral</option><option>Divergence Against</option><option>Strong Delta Against</option></select></label>
+<label class="check-field"><span>TRIGGER CANDLE</span><select id="volTriggerCandle"><option>Engulfing + Displacement</option><option>Strong Displacement</option><option>Engulfing / Rejection</option><option>Weak</option><option>None</option></select></label>
+<label class="check-field"><span>MICRO STRUCTURE</span><select id="volMicroBOS"><option>Clean BOS / Shift</option><option>Strong Micro Shift</option><option>Micro Shift</option><option>None</option><option>Opposing</option></select></label>
+<label class="check-field"><span>VOLUME PARTICIPATION</span><select id="volParticipation"><option>Strong Participation</option><option>Healthy Participation</option><option>Normal</option><option>Weak</option><option>Climactic / Exhausted</option></select></label>
+</div>
+</div>
+<div class="panel">
+<div class="panel-header">
+<div>
+<div class="panel-title">5. RISK &amp; TRADE QUALITY</div>
+<div class="panel-subtitle">Volatility creates opportunity but also slippage, extension and execution risk</div>
+</div>
+<div class="section-score"><span id="volRiskScore">0</span><small>/15</small><div class="strategy-score-track"><i id="volRiskBar"></i></div></div>
+</div>
+<div class="strategy-grid">
+<label class="check-field"><span>STOP PLACEMENT</span><select id="volStopPlacement"><option>Excellent — Beyond Structural Invalidation</option><option>Good — Structural</option><option>Acceptable</option><option>Tight / Vulnerable</option><option>Poor</option></select></label>
+<label class="check-field"><span>R:R QUALITY</span><select id="volRRQuality"><option>≥3.0</option><option>2.5–2.99</option><option>2.0–2.49</option><option>1.5–1.99</option><option>&lt;1.5</option></select></label>
+<label class="check-field"><span>ENTRY EXTENSION</span><select id="volEntryExtension"><option>Ideal Retest</option><option>Slightly Late</option><option>Late</option><option>Chasing</option></select></label>
+<label class="check-field"><span>SPREAD / EXECUTION</span><select id="volSpreadRisk"><option>Normal</option><option>Slightly Elevated</option><option>Wide</option><option>Abnormal</option></select></label>
+<label class="check-field"><span>NEWS / EVENT RISK</span><select id="volNewsRisk"><option>None</option><option>Elevated</option><option>Major Event Nearby</option><option>Active Event Spike</option></select></label>
+</div>
+</div>
+<div class="panel volatility-live-panel">
+<div class="panel-header">
+<div>
+<div class="panel-title">LIVE VOLATILITY DECISION</div>
+<div class="panel-subtitle">Hard filters override the score; V4 extreme volatility is a risk-control state, not a trade setup</div>
+</div>
+<div class="decision-badge no-trade" id="volatilityDecision">NO TRADE</div>
+</div>
+<div class="sideways-summary-grid">
+<div class="eval-card"><span>REGIME</span><strong id="volLiveRegime">0</strong><small>/20</small></div>
+<div class="eval-card"><span>HTF</span><strong id="volLiveHTF">0</strong><small>/20</small></div>
+<div class="eval-card"><span>EXPANSION</span><strong id="volLiveExpansion">0</strong><small>/20</small></div>
+<div class="eval-card"><span>ORDER FLOW</span><strong id="volLiveEntry">0</strong><small>/25</small></div>
+<div class="eval-card"><span>RISK</span><strong id="volLiveRisk">0</strong><small>/15</small></div>
+<div class="eval-card"><span>OVERALL</span><strong id="volLiveOverall">0</strong><small>/100</small></div>
+<div class="eval-card"><span>GRADE</span><strong id="volLiveGrade">F</strong></div>
+<div class="eval-card"><span>SETUP</span><strong id="volLiveSetup">—</strong></div>
+</div>
+<div class="volatility-insight-grid">
+<div class="volatility-state-card"><span>REGIME STATE</span><strong id="volLiveState">WAITING</strong></div>
+<div class="volatility-state-card"><span>VOLATILITY PHASE</span><strong id="volLivePhase">1. Compression</strong></div>
+<div class="volatility-state-card"><span>RISK PROFILE</span><strong id="volLiveRiskProfile">0.00%</strong></div>
+<div class="volatility-state-card"><span>CONFIDENCE</span><strong id="volLiveConfidence">LOW</strong></div>
+</div>
+<div class="failure-list" id="volatilityReason">Complete the Volatility checklist.</div>
+</div><div class="panel checklist-position-sizing volatility-live-panel-sizing" data-strategy="VOLATILITY"><div class="panel-header"><div><div class="panel-title">💰 STRATEGY POSITION SIZING</div><div class="panel-subtitle">Live position sizing for the Volatile checklist using the same risk engine as Dashboard.</div></div><div class="decision-badge selective" id="volatilitySizingStatus">POSITION SIZE</div></div><div class="trade-risk-summary checklist-risk-summary"><div class="trade-risk-item trade-risk-strategy"><span>STRATEGY</span><strong id="volatilitySizingStrategy">—</strong></div><div class="trade-risk-item"><span>ACTUAL RISK</span><strong id="volatilitySizingRisk">0.00%</strong></div><div class="trade-risk-item"><span>RISK AMOUNT</span><strong id="volatilitySizingAmount">$0.00</strong></div><div class="trade-risk-item"><span>GRADE ALLOCATION</span><strong id="volatilitySizingAllocation">0%</strong></div><div class="trade-risk-item"><span>ACTUAL LOT SIZE</span><strong id="volatilitySizingLot">0.00</strong></div></div></div>
+</div>
+<div class="sideways-module" id="sidewaysModule" style="display:none;">
+<div class="panel sideways-intro">
+<div class="panel-header">
+<div>
+<div class="panel-title">SIDEWAYS / RANGE ENGINE</div>
+<div class="panel-subtitle">
+                                        Trade range extremes after liquidity sweep, reclaim and confirmation
+                                    </div>
+</div>
+<div class="filter-status pending" id="sidewaysStateBadge">RANGE CHECK</div>
+</div>
+</div>
+<div class="panel">
+<div class="panel-header">
+<div>
+<div class="panel-title">1. MARKET REGIME</div>
+<div class="panel-subtitle">Confirm that price is actually ranging</div>
+</div>
+<div class="section-score"><span id="sideMarketScore">0</span><small>/20</small><div class="strategy-score-track"><i id="sideMarketBar"></i></div></div>
+</div>
+<div class="strategy-grid">
+<label class="check-field"><span>TRADE DIRECTION</span><select id="sideDirection"><option value="LONG">LONG</option><option value="SHORT">SHORT</option></select></label>
+<label class="check-field"><span>MARKET STRUCTURE</span><select id="sideMarketStructure"><option>Clean Range</option><option>Developing Range</option><option>Choppy</option><option>Trending</option></select></label>
+<label class="check-field"><span>50 EMA</span><select id="sideEMA50"><option>Flat</option><option>Slight Slope</option><option>Trending</option></select></label>
+<label class="check-field"><span>8 EMA</span><select id="sideEMA8"><option>Flat</option><option>Mild Whipsaw</option><option>Strong Trend</option></select></label>
+<label class="check-field"><span>VWAP STATE</span><select id="sideVWAPState"><option>Flat</option><option>Slight Slope</option><option>Directional</option></select></label>
+<label class="check-field"><span>RANGE BOUNDARIES</span><select id="sideRangeBoundaries"><option>Very Clear</option><option>Clear</option><option>Weak</option><option>Unclear</option></select></label>
+<label class="check-field"><span>RANGE DURATION</span><select id="sideRangeDuration"><option>Established</option><option>Developing</option><option>New</option></select></label>
+</div>
+</div>
+<div class="panel">
+<div class="panel-header">
+<div>
+<div class="panel-title">2. RANGE LOCATION</div>
+<div class="panel-subtitle">Never enter from the middle of the range</div>
+</div>
+<div class="section-score"><span id="sideLocationScore">0</span><small>/20</small><div class="strategy-score-track"><i id="sideLocationBar"></i></div></div>
+</div>
+<div class="strategy-grid">
+<label class="check-field"><span>PRICE LOCATION</span><select id="sidePriceLocation"><option>Range Low</option><option>Lower Third</option><option>Mid Range</option><option>Upper Third</option><option>Range High</option></select></label>
+<label class="check-field"><span>DISTANCE FROM MIDPOINT</span><select id="sideDistanceMid"><option>Far</option><option>Moderate</option><option>Near</option></select></label>
+<label class="check-field"><span>TARGET SPACE</span><select id="sideTargetSpace"><option>Excellent</option><option>Good</option><option>Limited</option><option>Poor</option></select></label>
+<label class="check-field"><span>OPPOSITE BOUNDARY</span><select id="sideOppositeBoundary"><option>Clear</option><option>Partially Clear</option><option>Unclear</option></select></label>
+</div>
+</div>
+<div class="panel">
+<div class="panel-header">
+<div>
+<div class="panel-title">3. LIQUIDITY</div>
+<div class="panel-subtitle">The primary range-reversion edge</div>
+</div>
+<div class="section-score"><span id="sideLiquidityScore">0</span><small>/20</small><div class="strategy-score-track"><i id="sideLiquidityBar"></i></div></div>
+</div>
+<div class="strategy-grid">
+<label class="check-field"><span>LIQUIDITY POOL</span><select id="sideLiquidityPool"><option>Clear</option><option>Moderate</option><option>Weak</option><option>None</option></select></label>
+<label class="check-field"><span>LIQUIDITY SWEEP</span><select id="sideLiquiditySweep"><option>Clean</option><option>Minor</option><option>None</option></select></label>
+<label class="check-field"><span>SWEEP DEPTH</span><select id="sideSweepDepth"><option>Ideal</option><option>Moderate</option><option>Excessive</option></select></label>
+<label class="check-field"><span>RETURN INSIDE RANGE</span><select id="sideReturnInside"><option>Strong</option><option>Weak</option><option>Failed</option></select></label>
+<label class="check-field"><span>REJECTION</span><select id="sideRejection"><option>Strong</option><option>Moderate</option><option>Weak</option><option>None</option></select></label>
+</div>
+</div>
+<div class="panel">
+<div class="panel-header">
+<div>
+<div class="panel-title">4. ENTRY CONFIRMATION</div>
+<div class="panel-subtitle">CVD is primary order-flow confirmation; MFI is secondary</div>
+</div>
+<div class="section-score"><span id="sideConfirmationScore">0</span><small>/20</small><div class="strategy-score-track"><i id="sideConfirmationBar"></i></div></div>
+</div>
+<div class="strategy-grid">
+<label class="check-field"><span>CONFIRMATION CANDLE</span><select id="sideCandle"><option>Engulfing</option><option>Strong Rejection</option><option>Pin Bar</option><option>Weak</option></select></label>
+<label class="check-field"><span>MICRO STRUCTURE</span><select id="sideMicroStructure"><option>BOS</option><option>CHOCH</option><option>Micro Shift</option><option>None</option></select></label>
+<label class="check-field"><span>CVD</span><select id="sideCVD"><option>Strong Bullish Confirmation</option><option>Strong Bullish Divergence</option><option>Bullish Divergence</option><option>Bullish Absorption</option><option>Strong Bearish Confirmation</option><option>Strong Bearish Divergence</option><option>Bearish Divergence</option><option>Bearish Absorption</option><option>Neutral</option></select></label>
+<label class="check-field"><span>MFI</span><select id="sideMFI"><option>Strong Bullish Confirmation</option><option>Bullish Divergence</option><option>Oversold → Bullish Shift</option><option>Strong Bearish Confirmation</option><option>Bearish Divergence</option><option>Overbought → Bearish Shift</option><option>Neutral</option></select></label>
+<label class="check-field"><span>8 EMA CONFIRMATION</span><select id="sideEMAConfirmation"><option>Reclaimed</option><option>Directional Rejection</option><option>Neutral</option><option>Opposing</option></select></label>
+<label class="check-field"><span>VWAP CONFIRMATION</span><select id="sideVWAPConfirmation"><option>Confirming</option><option>Neutral</option><option>Opposing</option></select></label>
+<label class="check-field"><span>VOLUME</span><select id="sideVolume"><option>Expansion</option><option>Normal</option><option>Weak</option></select></label>
+<label class="check-field"><span>MOMENTUM</span><select id="sideMomentum"><option>Confirming</option><option>Neutral</option><option>Opposing</option></select></label>
+</div>
+</div>
+<div class="panel">
+<div class="panel-header">
+<div>
+<div class="panel-title">5. RISK &amp; TRADE QUALITY</div>
+<div class="panel-subtitle">Reject compressed ranges and poor asymmetric trades</div>
+</div>
+<div class="section-score"><span id="sideRiskScore">0</span><small>/20</small><div class="strategy-score-track"><i id="sideRiskBar"></i></div></div>
+</div>
+<div class="strategy-grid">
+<label class="check-field"><span>STOP PLACEMENT</span><select id="sideStopPlacement"><option>Excellent</option><option>Good</option><option>Acceptable</option><option>Poor</option></select></label>
+<label class="check-field"><span>R:R QUALITY</span><select id="sideRRQuality"><option>≥3.0</option><option>2.5–2.99</option><option>2.0–2.49</option><option>&lt;2.0</option></select></label>
+<label class="check-field"><span>TARGET SPACE</span><select id="sideRiskTargetSpace"><option>Excellent</option><option>Good</option><option>Limited</option><option>Poor</option></select></label>
+<label class="check-field"><span>BREAKOUT RISK</span><select id="sideBreakoutRisk"><option>Very Low</option><option>Low</option><option>Moderate</option><option>High</option></select></label>
+<label class="check-field"><span>NEWS RISK</span><select id="sideNewsRisk"><option>None</option><option>Low</option><option>Moderate</option><option>High</option></select></label>
+<label class="check-field"><span>BREAKOUT STATUS</span><select id="sideBreakoutStatus"><option>No Breakout</option><option>Wick Break</option><option>Weak Close</option><option>Strong Close</option><option>Expansion Breakout</option></select></label>
+<label class="check-field"><span>RETEST</span><select id="sideRetestStatus"><option>Not Tested</option><option>Failed Retest</option><option>Successful Retest</option></select></label>
+<label class="check-field"><span>MOMENTUM EXPANSION</span><select id="sideMomentumExpansion"><option>None</option><option>Developing</option><option>Strong</option></select></label>
+</div>
+</div>
+<div class="panel sideways-live-panel">
+<div class="panel-header">
+<div>
+<div class="panel-title">LIVE SIDEWAYS DECISION</div>
+<div class="panel-subtitle">Hard filters override score</div>
+</div>
+<div class="decision-badge no-trade" id="sidewaysDecision">NO TRADE</div>
+</div>
+<div class="sideways-summary-grid">
+<div class="eval-card"><span>MARKET</span><strong id="sideLiveMarket">0</strong><small>/20</small></div>
+<div class="eval-card"><span>LOCATION</span><strong id="sideLiveLocation">0</strong><small>/20</small></div>
+<div class="eval-card"><span>LIQUIDITY</span><strong id="sideLiveLiquidity">0</strong><small>/20</small></div>
+<div class="eval-card"><span>CONFIRMATION</span><strong id="sideLiveConfirmation">0</strong><small>/20</small></div>
+<div class="eval-card"><span>RISK</span><strong id="sideLiveRisk">0</strong><small>/20</small></div>
+<div class="eval-card"><span>OVERALL</span><strong id="sideLiveOverall">0</strong><small>/100</small></div>
+<div class="eval-card"><span>GRADE</span><strong id="sideLiveGrade">D</strong></div><div class="eval-card"><span>QUALITY</span><strong id="sideLiveQuality">LOW</strong></div>
+</div>
+<div class="failure-list" id="sidewaysReason">
+                                Complete the Sideways checklist.
+                            </div>
+</div><div class="panel checklist-position-sizing sideways-live-panel-sizing" data-strategy="SIDEWAYS"><div class="panel-header"><div><div class="panel-title">💰 STRATEGY POSITION SIZING</div><div class="panel-subtitle">Live position sizing for the Sideways checklist using the same risk engine as Dashboard.</div></div><div class="decision-badge selective" id="sidewaysSizingStatus">POSITION SIZE</div></div><div class="trade-risk-summary checklist-risk-summary"><div class="trade-risk-item trade-risk-strategy"><span>STRATEGY</span><strong id="sidewaysSizingStrategy">—</strong></div><div class="trade-risk-item"><span>ACTUAL RISK</span><strong id="sidewaysSizingRisk">0.00%</strong></div><div class="trade-risk-item"><span>RISK AMOUNT</span><strong id="sidewaysSizingAmount">$0.00</strong></div><div class="trade-risk-item"><span>GRADE ALLOCATION</span><strong id="sidewaysSizingAllocation">0%</strong></div><div class="trade-risk-item"><span>ACTUAL LOT SIZE</span><strong id="sidewaysSizingLot">0.00</strong></div></div></div>
+</div>
+<div id="reversalModule">
+<!-- =================================================
+         MANDATORY FILTERS
+         ================================================= -->
+<div class="panel mandatory-panel">
+<div class="panel-header">
+<div>
+<div class="panel-title">
+                                    MANDATORY TRADE FILTERS
+                                </div>
+<div class="panel-subtitle">
+                                    These conditions can override the score
+                                </div>
+</div>
+<div class="filter-status pending" id="mandatoryStatus">
+
+                                CHECKING
+
+                            </div>
+</div>
+<div class="mandatory-grid">
+<label class="filter-box">
+<span>HTF LOCATION</span>
+<select id="filterHTF">
+<option value="false">
+                                        ❌ Not Valid
+                                    </option>
+<option value="true">
+                                        ✓ Valid HTF Location
+                                    </option>
+</select>
+</label>
+<label class="filter-box">
+<span>LIQUIDITY SWEEP</span>
+<select id="filterLiquidity">
+<option value="false">
+                                        ❌ No Sweep
+                                    </option>
+<option value="true">
+                                        ✓ Liquidity Swept
+                                    </option>
+</select>
+</label>
+<label class="filter-box">
+<span>DISPLACEMENT</span>
+<select id="filterDisplacement">
+<option value="false">
+                                        ❌ No Displacement
+                                    </option>
+<option value="true">
+                                        ✓ Displacement Confirmed
+                                    </option>
+</select>
+</label>
+<label class="filter-box">
+<span>BOS / CHOCH</span>
+<select id="filterStructure">
+<option value="false">
+                                        ❌ No Structure Shift
+                                    </option>
+<option value="true">
+                                        ✓ BOS / CHOCH Confirmed
+                                    </option>
+</select>
+</label>
+<label class="filter-box">
+<span>MID-RANGE ENTRY</span>
+<select id="filterMidRange">
+<option value="false">
+                                        ✓ Not Mid-range
+                                    </option>
+<option value="true">
+                                        ❌ Mid-range Entry
+                                    </option>
+</select>
+</label>
+</div>
+</div>
+<!-- =================================================
+         SETUP QUALITY
+         ================================================= -->
+<div class="checklist-grid">
+<div class="panel">
+<div class="panel-header">
+<div>
+<div class="panel-title">
+                                        SETUP QUALITY
+                                    </div>
+<div class="panel-subtitle">
+                                        Maximum 80 points
+                                    </div>
+</div>
+<div class="section-score">
+<span id="checklistSetupScore">
+                                        0
+                                    </span>
+<small>/ 80</small>
+</div>
+</div>
+<div class="checklist-fields">
+<!-- HTF -->
+<div class="check-field">
+<label>
+                                        HTF LOCATION
+                                        <span>20 pts</span>
+</label>
+<select id="checkHTF">
+<option value="None">
+                                            None
+                                        </option>
+<option value="Mid-range">
+                                            Mid-range
+                                        </option>
+<option value="Minor Intraday S/R">
+                                            Minor Intraday S/R
+                                        </option>
+<option value="Daily S/R">
+                                            Daily S/R
+                                        </option>
+<option value="Previous Day High/Low">
+                                            Previous Day High/Low
+                                        </option>
+<option value="Previous Week High/Low">
+                                            Previous Week High/Low
+                                        </option>
+<option value="Daily Supply/Demand">
+                                            Daily Supply/Demand
+                                        </option>
+<option value="Weekly Supply/Demand">
+                                            Weekly Supply/Demand
+                                        </option>
+<option value="Major HTF Liquidity + HTF Zone">
+                                            Major HTF Liquidity + HTF Zone
+                                        </option>
+</select>
+</div>
+<!-- LIQUIDITY -->
+<div class="check-field">
+<label>
+                                        LIQUIDITY
+                                        <span>20 pts</span>
+</label>
+<select id="checkLiquidity">
+<option value="None">
+                                            None
+                                        </option>
+<option value="Internal Liquidity">
+                                            Internal Liquidity
+                                        </option>
+<option value="Previous Candle">
+                                            Previous Candle
+                                        </option>
+<option value="Minor Swing Liquidity">
+                                            Minor Swing Liquidity
+                                        </option>
+<option value="PDH/PDL Sweep">
+                                            PDH/PDL Sweep
+                                        </option>
+<option value="Equal High/Low Sweep">
+                                            Equal High/Low Sweep
+                                        </option>
+<option value="Asian Range Sweep">
+                                            Asian Range Sweep
+                                        </option>
+<option value="London/NY Liquidity Sweep">
+                                            London/NY Liquidity Sweep
+                                        </option>
+<option value="Weekly High/Low Sweep">
+                                            Weekly High/Low Sweep
+                                        </option>
+<option value="Major External Liquidity Sweep">
+                                            Major External Liquidity Sweep
+                                        </option>
+</select>
+</div>
+<!-- STRUCTURE -->
+<div class="check-field">
+<label>
+                                        MARKET STRUCTURE
+                                        <span>20 pts</span>
+</label>
+<select id="checkStructure">
+<option value="No Structure Shift">
+                                            No Structure Shift
+                                        </option>
+<option value="Weak BOS">
+                                            Weak BOS
+                                        </option>
+<option value="Strong BOS">
+                                            Strong BOS
+                                        </option>
+<option value="CHOCH">
+                                            CHOCH
+                                        </option>
+<option value="Strong CHOCH">
+                                            Strong CHOCH
+                                        </option>
+<option value="Displacement + BOS">
+                                            Displacement + BOS
+                                        </option>
+<option value="Displacement + CHOCH">
+                                            Displacement + CHOCH
+                                        </option>
+<option value="Major Displacement + CHOCH/BOS">
+                                            Major Displacement + CHOCH/BOS
+                                        </option>
+</select>
+</div>
+<!-- ORDER FLOW -->
+<div class="check-field">
+<label>
+                                        ORDER FLOW / CVD
+                                        <span>20 pts</span>
+</label>
+<select id="checkOrderFlow">
+<option value="No Confirmation">
+                                            No Confirmation
+                                        </option>
+<option value="CVD Neutral">
+                                            CVD Neutral
+                                        </option>
+<option value="Volume Confirmation">
+                                            Volume Confirmation
+                                        </option>
+<option value="CVD Trend Confirmation">
+                                            CVD Trend Confirmation
+                                        </option>
+<option value="CVD Divergence">
+                                            CVD Divergence
+                                        </option>
+<option value="Absorption">
+                                            Absorption
+                                        </option>
+<option value="Delta Shift">
+                                            Delta Shift
+                                        </option>
+<option value="CVD Divergence + Absorption">
+                                            CVD Divergence + Absorption
+                                        </option>
+<option value="CVD Divergence + Absorption + Displacement">
+                                            CVD Divergence + Absorption + Displacement
+                                        </option>
+</select>
+</div>
+</div>
+</div>
+<!-- =================================================
+             ENTRY QUALITY
+             ================================================= -->
+<div class="panel">
+<div class="panel-header">
+<div>
+<div class="panel-title">
+                                        ENTRY QUALITY
+                                    </div>
+<div class="panel-subtitle">
+                                        Maximum 20 points
+                                    </div>
+</div>
+<div class="section-score">
+<span id="checklistEntryScore">
+                                        0
+                                    </span>
+<small>/ 20</small>
+</div>
+</div>
+<div class="checklist-fields">
+<!-- VWAP -->
+<div class="check-field">
+<label>
+                                        VWAP
+                                        <span>5 pts</span>
+</label>
+<select id="checkVWAP">
+<option value="No Confirmation">
+                                            No Confirmation
+                                        </option>
+<option value="Price Near VWAP">
+                                            Price Near VWAP
+                                        </option>
+<option value="VWAP Rejection">
+                                            VWAP Rejection
+                                        </option>
+<option value="VWAP Retest">
+                                            VWAP Retest
+                                        </option>
+<option value="VWAP Reclaim">
+                                            VWAP Reclaim
+                                        </option>
+<option value="VWAP Reclaim/Rejection + Displacement">
+                                            VWAP + Displacement
+                                        </option>
+</select>
+</div>
+<!-- EMA -->
+<div class="check-field">
+<label>
+                                        EMA ALIGNMENT
+                                        <span>5 pts</span>
+</label>
+<select id="checkEMA">
+<option value="No Alignment">
+                                            No Alignment
+                                        </option>
+<option value="5/8 Alignment">
+                                            5/8 Alignment
+                                        </option>
+<option value="3/5 Alignment">
+                                            3/5 Alignment
+                                        </option>
+<option value="3/5/8 Alignment">
+                                            3/5/8 Alignment
+                                        </option>
+<option value="EMA Reclaim">
+                                            EMA Reclaim
+                                        </option>
+<option value="EMA Alignment + VWAP Confirmation">
+                                            EMA + VWAP Confirmation
+                                        </option>
+</select>
+</div>
+<!-- MFI -->
+<div class="check-field">
+<label>
+                                        MFI
+                                        <span>4 pts</span>
+</label>
+<select id="checkMFI">
+<option value="Neutral">
+                                            Neutral
+                                        </option>
+<option value="Momentum Confirmation">
+                                            Momentum Confirmation
+                                        </option>
+<option value="Oversold/Overbought">
+                                            Oversold / Overbought
+                                        </option>
+<option value="MFI Divergence">
+                                            MFI Divergence
+                                        </option>
+<option value="Divergence + Momentum Shift">
+                                            Divergence + Momentum Shift
+                                        </option>
+</select>
+</div>
+<!-- CANDLE -->
+<div class="check-field">
+<label>
+                                        CANDLE CONFIRMATION
+                                        <span>3 pts</span>
+</label>
+<select id="checkCandle">
+<option value="None">
+                                            None
+                                        </option>
+<option value="Rejection Wick">
+                                            Rejection Wick
+                                        </option>
+<option value="Pin Bar">
+                                            Pin Bar
+                                        </option>
+<option value="Engulfing Candle">
+                                            Engulfing Candle
+                                        </option>
+<option value="Strong Displacement Candle">
+                                            Strong Displacement Candle
+                                        </option>
+<option value="Engulfing + Displacement">
+                                            Engulfing + Displacement
+                                        </option>
+</select>
+</div>
+<!-- SESSION -->
+<div class="check-field">
+<label>
+                                        SESSION
+                                        <span>3 pts</span>
+</label>
+<select id="checkSession">
+<option value="Low Liquidity">
+                                            Low Liquidity
+                                        </option>
+<option value="Asia">
+                                            Asia
+                                        </option>
+<option value="London">
+                                            London
+                                        </option>
+<option value="New York">
+                                            New York
+                                        </option>
+<option value="London/NY Overlap">
+                                            London / NY Overlap
+                                        </option>
+</select>
+</div>
+</div>
+</div>
+</div>
+<!-- =================================================
+         LIVE EVALUATION
+         ================================================= -->
+<div class="panel evaluation-panel">
+<div class="panel-header">
+<div>
+<div class="panel-title">
+                                    LIVE EVALUATION
+                                </div>
+<div class="panel-subtitle">
+                                    Real-time scoring engine output
+                                </div>
+</div>
+<div class="decision-mini wait" id="checklistDecision">
+                                WAIT
+                            </div>
+</div>
+<div class="evaluation-grid">
+<div class="eval-card">
+<span>SETUP</span>
+<strong id="liveSetup">
+                                    0
+                                </strong>
+<small>/80</small>
+</div>
+<div class="eval-card">
+<span>ENTRY</span>
+<strong id="liveEntry">
+                                    0
+                                </strong>
+<small>/20</small>
+</div>
+<div class="eval-card">
+<span>OVERALL</span>
+<strong id="liveOverall">
+                                    0
+                                </strong>
+<small>/100</small>
+</div>
+<div class="eval-card">
+<span>GRADE</span>
+<strong id="liveGrade">
+                                    F
+                                </strong>
+</div>
+</div>
+<div class="failure-list" id="failureList">
+                            Complete the mandatory filters.
+                        </div>
+</div><div class="panel checklist-position-sizing evaluation-panel-sizing" data-strategy="REVERSAL"><div class="panel-header"><div><div class="panel-title">💰 STRATEGY POSITION SIZING</div><div class="panel-subtitle">Live position sizing for the Reversal checklist using the same risk engine as Dashboard.</div></div><div class="decision-badge selective" id="reversalSizingStatus">POSITION SIZE</div></div><div class="trade-risk-summary checklist-risk-summary"><div class="trade-risk-item trade-risk-strategy"><span>STRATEGY</span><strong id="reversalSizingStrategy">—</strong></div><div class="trade-risk-item"><span>ACTUAL RISK</span><strong id="reversalSizingRisk">0.00%</strong></div><div class="trade-risk-item"><span>RISK AMOUNT</span><strong id="reversalSizingAmount">$0.00</strong></div><div class="trade-risk-item"><span>GRADE ALLOCATION</span><strong id="reversalSizingAllocation">0%</strong></div><div class="trade-risk-item"><span>ACTUAL LOT SIZE</span><strong id="reversalSizingLot">0.00</strong></div></div></div>
+</div>
+</section>
+<!-- ================= ANALYTICS PAGE ================= -->
+<section class="page-section" id="analyticsPage" style="display:none;">
+<div class="page-header">
+<div>
+<div class="page-kicker">PERFORMANCE INTELLIGENCE</div>
+<div class="page-title">Trading Analytics</div>
+<div class="page-subtitle">Turn your journal into measurable evidence about your edge, execution and psychology.</div>
+</div>
+<div class="analytics-actions">
+<button class="secondary-btn" id="analyticsRefreshBtn" type="button">↻ REFRESH</button>
+<button class="secondary-btn" id="analyticsExportBtn" type="button">⇩ EXPORT CSV</button>
+</div>
+</div>
+<section class="analytics-kpi-grid">
+<div class="analytics-kpi"><span>TOTAL TRADES</span><strong id="analyticsTotalTrades">0</strong><small id="analyticsTradePeriod">No journal data yet</small></div>
+<div class="analytics-kpi"><span>WIN RATE</span><strong id="analyticsWinRate">0.0%</strong><small id="analyticsWinLoss">0W / 0L / 0BE</small></div>
+<div class="analytics-kpi"><span>NET P&amp;L</span><strong id="analyticsNetPnL">$0.00</strong><small>Closed-trade result</small></div>
+<div class="analytics-kpi"><span>PROFIT FACTOR</span><strong id="analyticsProfitFactor">0.00</strong><small>Gross wins ÷ gross losses</small></div>
+<div class="analytics-kpi"><span>EXPECTANCY</span><strong id="analyticsExpectancy">0.00R</strong><small>Average R per trade</small></div>
+<div class="analytics-kpi"><span>MAX DRAWDOWN</span><strong id="analyticsMaxDrawdown">$0.00</strong><small>Peak-to-trough equity</small></div>
+</section>
+<section class="analytics-grid-2">
+<div class="panel analytics-panel">
+<div class="panel-header"><div><div class="panel-title">EQUITY CURVE</div><div class="panel-subtitle">Cumulative P&amp;L by journaled trade</div></div><span class="analytics-badge" id="analyticsEquityStatus">NO DATA</span></div>
+<div class="equity-chart" id="analyticsEquityChart"><div class="analytics-empty">Log trades to build your equity curve.</div></div>
+</div>
+<div class="panel analytics-panel">
+<div class="panel-header"><div><div class="panel-title">EXECUTION QUALITY</div><div class="panel-subtitle">Are you following the system that created the setup?</div></div></div>
+<div class="analytics-score-list">
+<div class="analytics-score-row"><span>Average Plan Adherence</span><strong id="analyticsAdherence">0.0 / 5</strong><div class="analytics-progress"><i id="analyticsAdherenceBar"></i></div></div>
+<div class="analytics-score-row"><span>System-Compliant Win Rate</span><strong id="analyticsCompliantWinRate">0.0%</strong><div class="analytics-progress"><i id="analyticsCompliantWinBar"></i></div></div>
+<div class="analytics-score-row"><span>Non-Compliant Win Rate</span><strong id="analyticsNonCompliantWinRate">0.0%</strong><div class="analytics-progress"><i id="analyticsNonCompliantWinBar"></i></div></div>
+<div class="analytics-score-row"><span>Average Overall Score</span><strong id="analyticsAvgOverall">0.0 / 100</strong><div class="analytics-progress"><i id="analyticsAvgOverallBar"></i></div></div>
+</div>
+</div>
+</section>
+<section class="analytics-grid-3">
+<div class="panel analytics-panel"><div class="panel-header"><div><div class="panel-title">BY GRADE</div><div class="panel-subtitle">Does setup quality translate into results?</div></div></div><div class="analytics-breakdown" id="analyticsGradeTable"></div></div>
+<div class="panel analytics-panel"><div class="panel-header"><div><div class="panel-title">BY PAIR</div><div class="panel-subtitle">Where is your edge strongest?</div></div></div><div class="analytics-breakdown" id="analyticsPairTable"></div></div>
+<div class="panel analytics-panel"><div class="panel-header"><div><div class="panel-title">BY SESSION</div><div class="panel-subtitle">Which market window suits the strategy?</div></div></div><div class="analytics-breakdown" id="analyticsSessionTable"></div></div>
+</section>
+<section class="analytics-grid-2">
+<div class="panel analytics-panel"><div class="panel-header"><div><div class="panel-title">SETUP VS ENTRY QUALITY</div><div class="panel-subtitle">Win rate by score bands</div></div></div><div class="analytics-breakdown" id="analyticsScoreBands"></div></div>
+<div class="panel analytics-panel"><div class="panel-header"><div><div class="panel-title">PSYCHOLOGY</div><div class="panel-subtitle">Your emotional state versus outcomes</div></div></div><div class="analytics-breakdown" id="analyticsPsychology"></div></div>
+</section>
+<section class="panel analytics-panel">
+<div class="panel-header"><div><div class="panel-title">SYSTEM DIAGNOSTICS</div><div class="panel-subtitle">Signals from your journal — not assumptions</div></div></div>
+<div class="analytics-diagnostics" id="analyticsDiagnostics"></div>
+</section>
+</section>
+<footer>
+
+                    Trading OS • Multi-Regime High Probability Engine
+
+                    <span>
+                        Local / Offline
+                    </span>
+</footer>
+</main>
+</div>
+<script src="js/scoring.js"></script>
+<script src="js/risk.js"></script>
+<script src="js/strategy-selector.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
